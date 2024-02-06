@@ -164,7 +164,7 @@ private List<ChatRes> queryChats(Long chatRoomId, Long lastChatId, int limitSize
 
 ![페이징 성능 개선 전](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/e9347272-011e-4ce2-b6f8-82146ba2297b)
 
-### `Collections.reverse()  X`
+### Collections.reverse()  X
 `Front`에서 반환된 `List` 데이터를 역순으로 조회하도록 처리
 
 ```java
@@ -199,7 +199,7 @@ private List<ChatRes> queryChats(Long chatRoomId, Long lastChatId, int limitSize
 
 ![페이징개선처리후](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/195e7bb5-5b8f-4f9f-b189-5ec124dcdc24)
 
-# **결과**
+### **결과**
 
 > - **평균 속도 → 약 190% 성능 개선**
 > - **TPS → 약 10% 성능 개선**
