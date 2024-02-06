@@ -1,1 +1,1 @@
-Welcome to the YOUng-chat-backend wiki!
+Welcome to the YOUng-chat wiki!
