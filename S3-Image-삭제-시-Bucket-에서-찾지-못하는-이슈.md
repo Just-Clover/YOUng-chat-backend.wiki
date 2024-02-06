@@ -12,11 +12,11 @@
 
 `원본 파일명`
 
-![원본 파일명](./source/원본파일명.png)
+![원본 파일명](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/85e0908e-a279-4c3d-9931-cedbae3168fc)
 
 `S3에 저장된 객체 URL`
 
-![S3에 저장된 객체 URL](./source/S3에%20저장된%20객체.png)
+![S3에 저장된 객체 URL](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/4e0d1a52-b5e7-432a-840c-5ba358658051)
 
 ## 3. 문제 해결
 
@@ -24,11 +24,11 @@
 
 `변경 후 S3에 업로드 된 객체 이름`
 
-![변경 후 S3에 업로드 된 객체 이름](./source/변경%20후%20S3에%20업로드%20된%20객체이름%20.png)
+![변경 후 S3에 업로드 된 객체 이름](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/924eb12f-2da2-49f9-bf33-f74bafc0965f)
 
 `변경 후 S3에 저장된 객체 URL`
 
-![변경 후 S3에 저장된 객체 URL](./source/변경%20후%20S3에%20저장된%20객체%20URL.png)
+![변경 후 S3에 저장된 객체 URL](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/96bfcdbe-5b07-4311-a2f2-2a5b0b8b668b)
 
 
 - 예상치 못한 난수 생성 없이, 지정한 난수와 확장자명으로만 저장하여 이슈 해결

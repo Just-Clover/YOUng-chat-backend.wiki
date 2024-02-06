@@ -71,13 +71,13 @@
 > - 평균 속도 : `6280ms`
 > - TPS(초당 데이터 처리량) : `49.3/sec`
 
-![페이징 처리 전](./source/페이징처리전.png)
+![페이징 처리 전](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/4d33a8ff-29d5-45d7-b797-c8d7efa5d734)
 
 ### QueryDSL 기반 페이징 처리 후
 > - 평균 속도 : `1245ms`
 > - TPS(초당 데이터 처리량) : `189.7/sec`
 
-![페이징 처리 후](./source/페이징처리후.png)
+![페이징 처리 후](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/6edac91a-f4c8-4a9e-8752-c016dac4840f)
 
 ### 결과
 >- 평균 속도 → 약 **500%** 성능 개선
@@ -162,7 +162,7 @@ private List<ChatRes> queryChats(Long chatRoomId, Long lastChatId, int limitSize
 > - **평균 속도** `1176ms`
 > - **TPS(초당 데이터 처리량)** `400.5/sec`
 
-![페이징 성능 개선 전](./source/페이징성능개선전.png)
+![페이징 성능 개선 전](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/e9347272-011e-4ce2-b6f8-82146ba2297b)
 
 ### `Collections.reverse()  X`
 `Front`에서 반환된 `List` 데이터를 역순으로 조회하도록 처리
@@ -197,7 +197,7 @@ private List<ChatRes> queryChats(Long chatRoomId, Long lastChatId, int limitSize
 >-  **평균 속도** `650ms`
 >- **TPS(초당 데이터 처리량)** `431.7/sec`
 
-![페이징개선처리후](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/e9fdee3a-3f57-489f-8ada-7dfb64faac71/Untitled.png)
+![페이징개선처리후](https://github.com/Just-Clover/YOUng-chat-backend/assets/73452223/195e7bb5-5b8f-4f9f-b189-5ec124dcdc24)
 
 # **결과**
 

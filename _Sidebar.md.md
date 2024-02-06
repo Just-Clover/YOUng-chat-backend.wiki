@@ -5,6 +5,7 @@
 * [부하 성능 테스트 툴 Jmeter](https://github.com/Just-Clover/YOUng-chat-backend/wiki/%EB%B6%80%ED%95%98-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%ED%88%B4-Jmeter)
 * [Polling과 WebSocket](https://github.com/Just-Clover/YOUng-chat-backend/wiki/Polling%EA%B3%BC-WebSocket)
 * [CI CD](https://github.com/Just-Clover/YOUng-chat-backend/wiki/CI-CD)
+* [로깅 전략](https://github.com/Just-Clover/YOUng-chat-backend/wiki/%EB%A1%9C%EA%B9%85-%EC%A0%84%EB%9E%B5)
 
 ## 트러블 슈팅
 * [AWS 배포 서버 중단 이슈](https://github.com/Just-Clover/YOUng-chat-backend/wiki/AWS-%EB%B0%B0%ED%8F%AC-%EC%84%9C%EB%B2%84-%EC%A4%91%EB%8B%A8-%EC%9D%B4%EC%8A%88)
