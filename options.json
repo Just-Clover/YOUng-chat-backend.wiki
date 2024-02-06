@@ -7,11 +7,11 @@
   "rules": {
     "exclude": [],
     "order": [
-      "Home.md"
+      null
     ]
   },
   "separator": ":",
-  "linkTemplate": "./%s",
+  "linkTemplate": "./%s기술적 의사결정",
   "menuFile": "_Sidebar.md",
   "multilang": false,
   "menuOnly": true
