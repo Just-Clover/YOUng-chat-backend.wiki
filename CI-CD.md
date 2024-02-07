@@ -77,7 +77,7 @@
 - `Github Actions` 내 배포 자동화 파이프라인 구현
 
 **`Docker Image` build 후 `ECR`에 push 및 배포 파일 세팅**
-```
+```yaml
    - name: Build Docker Image and Push to Amazon ECR
      env:
        REGISTRY: ${{ steps.login-ecr.outputs.registry }}
@@ -97,7 +97,7 @@
 <br>
 
 **`S3`에 `appspec.yml`과 `deploy.sh`를 포함한 프로젝트 소스들을 `.zip` 형태로 전송**
-```
+```yaml
    - name: upload to s3
      env:
        IMAGE_TAG: ${{ github.sha }}
@@ -108,7 +108,7 @@
 <br>
 
 **`Code Deploy`에 배포 명령 전달**
-```
+```yaml
    - name: start deploy
      env:
        IMAGE_TAG: ${{ github.sha }}
