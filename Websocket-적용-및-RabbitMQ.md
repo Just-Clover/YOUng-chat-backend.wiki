@@ -125,6 +125,7 @@ public ChatRoomDetailGetRes getDetailChatRoom(Long chatRoomId, User user) {
 ### 2-3. 의견 결정
 > RabbitMQ 도입
 - 단기 프로젝트이기 때문에 진입 장벽이 가장 낮다고 판단된 `RabbitMQ`를 채택
+- 또한 `Spring`과의 높은 호환성을 가져 프로젝트와 가장 부합하다고 판단
 - 사용자에게 보다 편리한 서비스를 제공하고 싶기 때문에 지연 시간을 위해 설계되어서, 실시간에 가까운 서비스 제공 가능
 - 여러 대의 서버를 사용할 경우 데이터 정합성 문제 발생할 수 있음
   - `EC2`에 `RabbitMQ`를 단일 인스턴스로 따로 띄우기로 결정함
