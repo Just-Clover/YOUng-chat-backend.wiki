@@ -30,11 +30,14 @@
 
 ### 3. GitHub Actions를 선택한 이유
 1. **Github과의 통합성**
-   - ithub Actions는 Github 내부 모든 이벤트와 연동 가능하다는 장점이 존재함
+   - `Github Actions`는 Github 내부 모든 이벤트와 연동 가능하다는 장점이 존재함
    - 또한 이미 프로젝트 Repository로 Github을 사용 중이었기에, 추가 연동 작업 없이 CI/CD 파이프라인을 구성하고 실행하기 수월함
 2. **사용 용이성**
    - 단기간 프로젝트인 만큼 CI/CD 환경을 빠르게 구성해야 했기에 비교적 사용자 친화적인 UI와 학습 커버리지가 적어 팀에게 적합하다고 판단함
 
+## ⭐ CI 파이프라인
+- PR이 올라오면 프로젝트를 Build 하고, `SpringBoot` 내의 `TestCode` 실행
+- Build 성공하면 Merge 될 수 있도록 하고, 실패하면 Merge 될 수 없도록 `Git branch 보호 전략` 실행
 
 ## ⭐ CD 적용 과정
 
@@ -69,7 +72,7 @@
 - `Redis` 또한 데이터 정합성 이슈가 우려되어 Amazon ElastiCache for Redis를 적용
 ---
 
-### 3. 최종 CD 파이프라인
+### 3. ⭐ 최종 CD 파이프라인
 #### 3-1. ECR, S3, Code Deploy를 이용한 배포 자동화
 - `Github Actions` 내 배포 자동화 파이프라인 구현
 
