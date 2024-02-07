@@ -79,3 +79,7 @@ public ChatRoomDetailGetRes getDetailChatRoom(Long chatRoomId, User user) {
 - `HTTP` 요청보다 비교적 가벼운 `WebSocket` 방식을 채택
 - 또한 실시간의 특징을 더욱 더 잘 녹여낼 수 있다는 장점이 있음
 
+### 1-4. STOMP
+- `WebSocket`만 사용했을 때는 직접 세션을 관리해서 해당 세션으로 채팅 데이터를 전송해야 함
+- `STOMP`를 사용함으로써 pub/sub 구조로 간단하게 메시지를 선택적으로 수신 가능
+
