@@ -29,7 +29,15 @@
 - 서비스 Scope를 작게 하여 두 개의 기술을 모두 접목해 이 둘의 차이점을 알아보고자 함
 
 #### a. WebSocket
-
+```http request
+GET /stomp
+Host: localhost:8080 
+Origin: http://localhost:5173
+Connection: Upgrade
+Upgrade: websocket
+Sec-WebSocket-Key: ******
+Sec-WebSocket-Version: 13
+```
 - **장점**
   - 하나의 `HTTP` 접속으로 양방향 메시지를 자유롭게 주고 받을 수 있음
 - **단점**
@@ -63,3 +71,11 @@ public ChatRoomDetailGetRes getDetailChatRoom(Long chatRoomId, User user) {
   - 요청 간격이 늘어나면 실시간성이라고 보기 어려움
   - 매초마다 Query 요청이 실행되는 것을 확인할 수 있음
 ![간단한polling형식으로_구현했을_때](https://github.com/Just-Clover/YOUng-chat-backend/assets/109781694/152336c6-45e7-4990-85bb-70663e199fba)
+
+### 1-3. 의견 결정
+> WebSocket 도입 결정
+- `HTTP-Polling` 방식으로 채팅 서비스를 구현했을 경우 서버 부하가 기하급수적으로 증가할 것으로 판단
+- DB에 지속적으로 `Query`를 요청하는 것 또한 DB 부하를 증가시킬 것으로 판단
+- `HTTP` 요청보다 비교적 가벼운 `WebSocket` 방식을 채택
+- 또한 실시간의 특징을 더욱 더 잘 녹여낼 수 있다는 장점이 있음
+
