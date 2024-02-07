@@ -1,4 +1,4 @@
-## CI/CD 툴 결정
+##  🍀CI/CD Tool 결정
 
 ### 1. CI / CD 도입 이유
 
@@ -34,3 +34,94 @@
    - 또한 이미 프로젝트 Repository로 Github을 사용 중이었기에, 추가 연동 작업 없이 CI/CD 파이프라인을 구성하고 실행하기 수월함
 2. **사용 용이성**
    - 단기간 프로젝트인 만큼 CI/CD 환경을 빠르게 구성해야 했기에 비교적 사용자 친화적인 UI와 학습 커버리지가 적어 팀에게 적합하다고 판단함
+
+
+## ⭐ CD 적용 과정
+
+### 1. RabbitMQ 적용 전 CD 구성
+#### 1-1. 단일 인스턴스 사용
+> RabbitMQ와 같은 외부 Message Broker를 사용하지 않았을 경우, 단일 인스턴스로 띄워도
+> 데이터 정합성 문제 없이 서비스가 정상 동작할 것이라고 판단하여 진행하였음
+- EC2 인스턴스에 `Redis`, `Docker` 직접 설치
+- `Docker Container`로 `SpringBoot Service` 실행하는 로직
+- `Github Actions`로 배포 자동화
+#### 1-2. 예상 문제점
+- 대용량 트래픽 처리를 위한 `AutoScaling`, `LoadBalancer` 적용 시 데이터 정합성 이슈 발생 우려
+- 같은 맥락으로, 확장성이 전혀 고려되지 않았으며 안정적인 서비스를 제공할 수 없는 환경이라고 판단
+
+---
+
+### 2. RabbitMQ 적용 후 CD 구성
+> RabbitMQ 적용 후, **데이터 정합성**에 대해 고민하며 진행하였음
+> 대용량 트래픽 처리를 위해 Scale-Up과 Scale-Out 중 고민하였고, 비용 문제상 Scale-Out으로 결정
+#### 2-1. 대용량 트래픽 처리 문제 고민
+- 단일 인스턴스로 UT(User Test) 진행 중 적은 수의 요청에도 서버가 다운되는 현상 발견
+- `Scale-Out` 도입을 고려하면서, 여러 대의 서버와 여러 명의 클라이언트에 대해 고민
+- 클라이언트의 요청은 `LoadBalancer`를 통해 부하 분산 되도록 처리
+- 클라이언트의 요청이 한 서버에 간다는 보장이 없어, 다른 서버에 요청이 도달했을 때의 데이터 정합성 문제 고려
+
+#### 2-2. RabbitMQ 인스턴스 생성 및 분리
+- `RabbitMQ` 단일 인스턴스를 생성하고, `RabbitMQ:3.12.12-management` Docker Image를 pull 받아 `Docker Container`로 실행
+- `Docker`를 사용하면 훨씬 더 안정적으로 서비스를 실행할 수 있다는 장점이 있음
+- `SpringBoot Service` 인스턴스도 따로 생성하여 `RabbitMQ` 인스턴스와 통신하도록 구현
+
+#### 2-3. ElastiCache for Redis 적용
+- `Redis` 또한 데이터 정합성 이슈가 우려되어 Amazon ElastiCache for Redis를 적용
+---
+
+### 3. 최종 CD 파이프라인
+#### 3-1. ECR, S3, Code Deploy를 이용한 배포 자동화
+- `Github Actions` 내 배포 자동화 파이프라인 구현
+
+**`Docker Image` build 후 `ECR`에 push 및 배포 파일 세팅**
+```
+   - name: Build Docker Image and Push to Amazon ECR
+     env:
+       REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+       REPOSITORY: ${{ secrets.ECR_REPO }}
+       IMAGE_TAG: ${{ github.sha }}
+     run: |
+       aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | sudo docker login -u AWS --password-stdin $REGISTRY
+       sudo docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
+       sudo docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+       mkdir scripts
+       touch scripts/deploy.sh
+       echo "aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | sudo docker login --username AWS --password-stdin $REGISTRY" >> scripts/deploy.sh
+       echo "sudo docker pull $REGISTRY/$REPOSITORY:$IMAGE_TAG" >> scripts/deploy.sh
+       echo "sudo docker run -p 8080:8080 -e PROFILE=prod -d --restart always --name ${{ secrets.CONTAINER_NAME }} $REGISTRY/$REPOSITORY:$IMAGE_TAG" >> scripts/deploy.sh
+
+```
+<br>
+
+**`S3`에 `appspec.yml`과 `deploy.sh`를 포함한 프로젝트 소스들을 `.zip` 형태로 전송**
+```
+   - name: upload to s3
+     env:
+       IMAGE_TAG: ${{ github.sha }}
+     run: |
+       zip -r deploy-$IMAGE_TAG.zip ./scripts appspec.yml
+       aws s3 cp --region ${{ secrets.AWS_REGION }} --acl private ./deploy-$IMAGE_TAG.zip s3://${{ secrets.S3_BUCKETNAME }}
+```
+<br>
+
+**`Code Deploy`에 배포 명령 전달**
+```
+   - name: start deploy
+     env:
+       IMAGE_TAG: ${{ github.sha }}
+     run: |
+       aws deploy create-deployment --application-name ${{ secrets.APPLICATION_NAME }} \
+       --deployment-config-name CodeDeployDefault.OneAtATime \
+       --deployment-group-name ${{ secrets.DEPLOY_GROUP }} \
+       --s3-location bucket=${{ secrets.S3_BUCKETNAME }},bundleType=zip,key=deploy-$IMAGE_TAG.zip
+```
+
+#### 3-2. Zero Downtime Deployment(무중단 배포 - Blue/Green), AutoScaling 적용
+- `Scale-Out` 도입에 따른 `AutoScaling` 적용
+  - 프로젝트 환경으로 Setting된 EC2 인스턴스를 `AMI`로 만들어서 시작 템플릿 작성
+  - `AutoScaling Group`에 시작 템플릿 설정
+
+- `Deploy Group`에 `AutoScaling Group` 설정 및 Blue/Green 배포 진행
+  - 설정된 `AutoScaling Group`에 `deploy.sh` 실행
+  - 기존 방식과는 다르게, 재배포 시 운영 서버가 중단되고 새롭게 생성된 인스턴스에 연결되는 딜레이 시간이 사라짐
+  - 따라서, 조금 더 안정적으로 서비스를 제공할 수 있음
